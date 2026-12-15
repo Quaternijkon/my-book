@@ -1,0 +1,60 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light" dir="ltr">
+    <head>
+        <!-- sidebar iframe generated using mdBook
+
+        This is a frame, and not included directly in the page, to control the total size of the
+        book. The TOC contains an entry for each page, so if each page includes a copy of the TOC,
+        the total size of the page becomes O(n**2).
+
+        The frame is only used as a fallback when JS is turned off. When it's on, the sidebar is
+        instead added to the main page by `toc.js` instead. The JavaScript mode is better
+        because, when running in a `file:///` URL, the iframed page would not be Same-Origin as
+        the rest of the page, so the sidebar and the main page theme would fall out of sync.
+        -->
+        <meta charset="UTF-8">
+        <meta name="robots" content="noindex">
+        <!-- Custom HTML head -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+        <!-- Custom theme stylesheets -->
+    </head>
+    <body class="sidebar-iframe-inner">
+        <ol class="chapter"><li class="chapter-item expanded "><li class="part-title">123</li></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="introduction.html" target="_parent"><strong aria-hidden="true">1.</strong> 未命名文稿</a></span><ol class="section"><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="234.html" target="_parent"><strong aria-hidden="true">1.1.</strong> 234</a></span></li></ol></li></ol>
+    <script src="sharkdown-resources/mermaid/mermaid.min.js"></script>
+<script>
+function repairTallTerminals(root,source){
+  const ids=[...source.matchAll(/([\p{L}_][\p{L}\p{N}_]*)\(\["([^"\n]*)"\]\)/gu)].filter(m=>m[2].includes('<br/>')).map(m=>m[1]);
+  for(const node of root.querySelectorAll('g.node')){
+    if(!ids.some(id=>node.id.startsWith('flowchart-'+id+'-')&&/^\d+$/.test(node.id.slice(('flowchart-'+id+'-').length))))continue;
+    const outline=node.querySelector(':scope > g.outer-path');if(!outline)continue;
+    const box=outline.getBBox();if(!(box.width>0&&box.width<box.height))continue;
+    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    for(const key of ['x','y','width','height'])rect.setAttribute(key,box[key]);
+    rect.setAttribute('rx',Math.min(box.width,box.height)/2);rect.setAttribute('class','basic label-container');
+    if(outline.hasAttribute('style'))rect.setAttribute('style',outline.getAttribute('style'));
+    if(outline.hasAttribute('transform'))rect.setAttribute('transform',outline.getAttribute('transform'));
+    outline.replaceWith(rect);
+  }
+}
+mermaid.initialize({startOnLoad:false,securityLevel:'strict',htmlLabels:true,dompurifyConfig:{ALLOWED_TAGS:['br'],ALLOWED_ATTR:[]}});
+for(const node of document.querySelectorAll("pre code.language-mermaid")){
+    const chart=document.createElement("pre");chart.className="mermaid";
+    chart.textContent=node.textContent;chart._sharkdownSource=node.textContent;node.parentElement.replaceWith(chart);
+}
+mermaid.run({querySelector:"pre.mermaid"}).then(()=>{
+    for(const chart of document.querySelectorAll("pre.mermaid"))repairTallTerminals(chart,chart._sharkdownSource||"");
+});
+</script><link rel="stylesheet" href="sharkdown-resources/katex/katex.min.css">
+<script src="sharkdown-resources/katex/katex.min.js"></script>
+<script src="sharkdown-resources/katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.querySelector("main")||document.body,{throwOnError:false,trust:false,delimiters:[
+{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},
+{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}]});</script></body>
+</html>
